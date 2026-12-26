@@ -34,3 +34,28 @@ The extraction and offline check passed. The archives cover the probe build,
 not the complete upstream example and testing trees. Use the pinned upstream
 revisions for historical studies requiring those trees. Source archives are
 not substitutes for a sealed compiler or its custody record.
+
+## Final language workspace before removal
+
+[language-f06513c.tar.gz](language-f06513c.tar.gz) preserves the entire tracked
+tree of [mncs-language at f06513c](https://github.com/epi13/mncs-language/tree/f06513c35583ab74258b360ca4a903d9b487f14f),
+including the Apache-2.0 license, all eight crates, lockfile, tools, CI,
+specifications and fixtures. This separate snapshot leaves the older probe
+pair above intact. It records the Rust implementation for recovery and
+comparison. Follow [mncs-compiler](https://github.com/epi13/mncs-compiler)
+for current development.
+
+Reproduce from the language Git repository with
+`git archive f06513c35583ab74258b360ca4a903d9b487f14f | gzip -n > language-f06513c.tar.gz`.
+To restore from this directory with dependencies cached, run
+
+```sh
+set -eu
+sha256sum -c SHA256SUMS
+dest=$(mktemp -d)
+tar -xzf language-f06513c.tar.gz -C "$dest"
+cd "$dest"
+cargo metadata --locked --offline --no-deps --format-version 1
+```
+
+Some integration tests also require sibling repositories such as mncs-stdlib.
