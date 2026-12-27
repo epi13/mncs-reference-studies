@@ -1,0 +1,1482 @@
+{
+ "cases": [
+  {
+   "args": [
+    {
+     "i64": 6
+    },
+    {
+     "i64": 8
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": 3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-reduces"
+  },
+  {
+   "args": [
+    {
+     "i64": -6
+    },
+    {
+     "i64": 8
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": -3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-negative-num"
+  },
+  {
+   "args": [
+    {
+     "i64": 6
+    },
+    {
+     "i64": -8
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": -3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-negative-den-flips"
+  },
+  {
+   "args": [
+    {
+     "i64": -6
+    },
+    {
+     "i64": -8
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": 3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-double-negative"
+  },
+  {
+   "args": [
+    {
+     "i64": 0
+    },
+    {
+     "i64": 5
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 0
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-zero"
+  },
+  {
+   "args": [
+    {
+     "i64": 7
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 7
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-integer"
+  },
+  {
+   "args": [
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 9223372036854775807
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 1
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-max-over-max"
+  },
+  {
+   "args": [
+    {
+     "i64": 5
+    },
+    {
+     "i64": 0
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 1
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-zero-den"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": -1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-min-over-neg-one"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": -9223372036854775808
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-min-den"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": -9223372036854775808
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 1
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_make",
+   "id": "make-min-over-min"
+  },
+  {
+   "args": [
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "bool": true
+    }
+   ],
+   "fn": "candidate_is_canonical",
+   "id": "canonical-true"
+  },
+  {
+   "args": [
+    {
+     "i64": 6
+    },
+    {
+     "i64": 8
+    }
+   ],
+   "expect": [
+    {
+     "bool": false
+    }
+   ],
+   "fn": "candidate_is_canonical",
+   "id": "canonical-unreduced"
+  },
+  {
+   "args": [
+    {
+     "i64": 0
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "bool": true
+    }
+   ],
+   "fn": "candidate_is_canonical",
+   "id": "canonical-zero"
+  },
+  {
+   "args": [
+    {
+     "i64": 0
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "bool": false
+    }
+   ],
+   "fn": "candidate_is_canonical",
+   "id": "canonical-zero-bad-den"
+  },
+  {
+   "args": [
+    {
+     "i64": 3
+    },
+    {
+     "i64": -4
+    }
+   ],
+   "expect": [
+    {
+     "bool": false
+    }
+   ],
+   "fn": "candidate_is_canonical",
+   "id": "canonical-negative-den"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 6
+       },
+       "num": {
+        "i64": 5
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-half-third"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 10
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 15
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 6
+       },
+       "num": {
+        "i64": 1
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-reduces"
+  },
+  {
+   "args": [
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 7
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 21
+       },
+       "num": {
+        "i64": 17
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-comm-a"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 7
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 21
+       },
+       "num": {
+        "i64": 17
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-comm-b"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": -1
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 0
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-cancels"
+  },
+  {
+   "args": [
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_add",
+   "id": "add-overflow"
+  },
+  {
+   "args": [
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": 1
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_sub",
+   "id": "sub-basic"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 1
+       },
+       "num": {
+        "i64": 0
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_sub",
+   "id": "sub-self"
+  },
+  {
+   "args": [
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 9
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 2
+       },
+       "num": {
+        "i64": 3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_mul",
+   "id": "mul-cross-reduces"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 3
+       },
+       "num": {
+        "i64": 1
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_mul",
+   "id": "mul-basic"
+  },
+  {
+   "args": [
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_mul",
+   "id": "mul-overflow"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": -1
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_mul",
+   "id": "mul-min-by-neg-one"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 3
+       },
+       "num": {
+        "i64": 2
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_div",
+   "id": "div-basic"
+  },
+  {
+   "args": [
+    {
+     "i64": 7
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 5
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 6
+       },
+       "num": {
+        "i64": 35
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_div",
+   "id": "div-improper"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 0
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 1
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_div",
+   "id": "div-by-zero"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": -1
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_div",
+   "id": "div-min-by-neg-one"
+  },
+  {
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "i64": -1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-less"
+  },
+  {
+   "args": [
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "i64": 0
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-equal"
+  },
+  {
+   "args": [
+    {
+     "i64": -1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "i64": -1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-sign"
+  },
+  {
+   "args": [
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "i64": -1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-integers"
+  },
+  {
+   "args": [
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 7
+    },
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 8
+    }
+   ],
+   "expect": [
+    {
+     "i64": 1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-slow-quotients-differ"
+  },
+  {
+   "args": [
+    {
+     "i64": 4611686018427387904
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4611686018427387906
+    },
+    {
+     "i64": 5
+    }
+   ],
+   "expect": [
+    {
+     "i64": 1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-slow-single-overflow"
+  },
+  {
+   "args": [
+    {
+     "i64": 4611686018427387904
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": 7686143364045646507
+    },
+    {
+     "i64": 5
+    }
+   ],
+   "expect": [
+    {
+     "i64": -1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-slow-inversion"
+  },
+  {
+   "args": [
+    {
+     "i64": -4611686018427387904
+    },
+    {
+     "i64": 3
+    },
+    {
+     "i64": -7686143364045646507
+    },
+    {
+     "i64": 5
+    }
+   ],
+   "expect": [
+    {
+     "i64": 1
+    }
+   ],
+   "fn": "candidate_cmp",
+   "id": "cmp-slow-inversion-negated"
+  },
+  {
+   "args": [
+    {
+     "i64": 7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": 3
+    }
+   ],
+   "fn": "candidate_floor",
+   "id": "floor-pos"
+  },
+  {
+   "args": [
+    {
+     "i64": -7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": -4
+    }
+   ],
+   "fn": "candidate_floor",
+   "id": "floor-neg"
+  },
+  {
+   "args": [
+    {
+     "i64": 8
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": 4
+    }
+   ],
+   "fn": "candidate_floor",
+   "id": "floor-exact"
+  },
+  {
+   "args": [
+    {
+     "i64": 7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": 4
+    }
+   ],
+   "fn": "candidate_ceil",
+   "id": "ceil-pos"
+  },
+  {
+   "args": [
+    {
+     "i64": -7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": -3
+    }
+   ],
+   "fn": "candidate_ceil",
+   "id": "ceil-neg"
+  },
+  {
+   "args": [
+    {
+     "i64": 7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": 3
+    }
+   ],
+   "fn": "candidate_trunc",
+   "id": "trunc-pos"
+  },
+  {
+   "args": [
+    {
+     "i64": -7
+    },
+    {
+     "i64": 2
+    }
+   ],
+   "expect": [
+    {
+     "i64": -3
+    }
+   ],
+   "fn": "candidate_trunc",
+   "id": "trunc-neg"
+  },
+  {
+   "args": [
+    {
+     "i64": 3
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": -3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_negate",
+   "id": "negate-basic"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_negate",
+   "id": "negate-min"
+  },
+  {
+   "args": [
+    {
+     "i64": -3
+    },
+    {
+     "i64": 4
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 0,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "den": {
+        "i64": 4
+       },
+       "num": {
+        "i64": 3
+       }
+      },
+      "variant": "Ok"
+     }
+    }
+   ],
+   "fn": "candidate_abs",
+   "id": "abs-neg"
+  },
+  {
+   "args": [
+    {
+     "i64": -9223372036854775808
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "finite": {
+      "discriminant": 1,
+      "enum": "FracOutcome",
+      "home": "mncs.math.rational.v1",
+      "payload": {
+       "reason": {
+        "i64": 2
+       }
+      },
+      "variant": "Err"
+     }
+    }
+   ],
+   "fn": "candidate_abs",
+   "id": "abs-min"
+  },
+  {
+   "id": "frac-num-splits-ok",
+   "fn": "candidate_frac_num",
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "i64": 5
+    }
+   ]
+  },
+  {
+   "id": "frac-den-splits-ok",
+   "fn": "candidate_frac_den",
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "i64": 6
+    }
+   ]
+  },
+  {
+   "id": "frac-code-ok-is-zero",
+   "fn": "candidate_frac_code",
+   "args": [
+    {
+     "i64": 1
+    },
+    {
+     "i64": 2
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 3
+    }
+   ],
+   "expect": [
+    {
+     "i64": 0
+    }
+   ]
+  },
+  {
+   "id": "frac-code-overflow",
+   "fn": "candidate_frac_code",
+   "args": [
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 1
+    },
+    {
+     "i64": 9223372036854775807
+    },
+    {
+     "i64": 1
+    }
+   ],
+   "expect": [
+    {
+     "i64": 2
+    }
+   ]
+  }
+ ],
+ "module": "mncs.math.rational.v1",
+ "name": "rational-exact"
+}

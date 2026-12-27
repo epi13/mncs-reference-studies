@@ -14,3 +14,5 @@ The FEM checker now counts executed expectations dynamically. The original print
 The [Signal study](mncs-signal/README.md) compares three native backends against independently regenerated NumPy vectors.
 
 The [Crypto reference](mncs-crypto/README.md) checks public known-answer fixtures and native experiment results.
+
+The [Math reference](mncs-math/README.md) preserves the independent oracles and input tables for module and example corpora.
