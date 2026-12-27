@@ -12,3 +12,5 @@ The FEM checker now counts executed expectations dynamically. The original print
 - `mncs-fem/tools/oracle_bar1d.py` from mncs-fem at `4dce25b970668e7d87cafbddbc60243a16658818`
 
 The [Signal study](mncs-signal/README.md) compares three native backends against independently regenerated NumPy vectors.
+
+The [Crypto reference](mncs-crypto/README.md) checks public known-answer fixtures and native experiment results.
