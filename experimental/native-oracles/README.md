@@ -10,3 +10,5 @@ The FEM checker now counts executed expectations dynamically. The original print
 - `mncs-fluid/tools/oracle_fluid.py` from mncs-fluid at `a33e4ddebe78a1f2092c9be298c44df2ff3db0f8`
 - `mncs-atomic/tools/oracle_atomic.py` from mncs-atomic at `1af0a3b26a4a5f4ceb8ae0da7cbc80fb852c2c61`
 - `mncs-fem/tools/oracle_bar1d.py` from mncs-fem at `4dce25b970668e7d87cafbddbc60243a16658818`
+
+The [Signal study](mncs-signal/README.md) compares three native backends against independently regenerated NumPy vectors.
