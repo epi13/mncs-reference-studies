@@ -16,3 +16,5 @@ The [Signal study](mncs-signal/README.md) compares three native backends against
 The [Crypto reference](mncs-crypto/README.md) checks public known-answer fixtures and native experiment results.
 
 The [Math reference](mncs-math/README.md) preserves the independent oracles and input tables for module and example corpora.
+
+The [TUI comparison](mncs-tui/README.md) records Unix terminal behavior and the clipping and color fixtures.
